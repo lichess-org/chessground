@@ -8,6 +8,7 @@ import {
   key2pos,
   knightDir,
   opposite,
+  pawnDirCapture,
   pos2key,
   pos2keyUnsafe,
   queenDir,
@@ -112,7 +113,7 @@ function tryEnPassant(state: HeadlessState, orig: cg.Key, dest: cg.Key): cg.Piec
   if (!origPiece || origPiece.role !== 'pawn') return undefined;
   const origPos = key2pos(orig);
   const destPos = key2pos(dest);
-  if (origPos[0] === destPos[0]) return undefined;
+  if (!pawnDirCapture(...origPos, ...destPos, origPiece.color === 'white')) return undefined;
   if (state.pieces.has(dest)) return undefined;
   const captureKey = pos2key([destPos[0], origPos[1]]);
   if (!captureKey) return undefined;
