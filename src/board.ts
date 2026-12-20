@@ -108,6 +108,7 @@ function tryAutoCastle(state: HeadlessState, orig: cg.Key, dest: cg.Key): boolea
 }
 
 function tryEnPassant(state: HeadlessState, orig: cg.Key, dest: cg.Key): cg.Piece | undefined {
+  if (state.movable.free) return undefined;
   const origPiece = state.pieces.get(orig);
   if (!origPiece || origPiece.role !== 'pawn') return undefined;
   const origPos = key2pos(orig);
