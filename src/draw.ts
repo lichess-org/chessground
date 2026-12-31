@@ -139,8 +139,8 @@ export const sameEndpoints = (s1: DrawShape, s2: DrawShape) => s1.orig === s2.or
 
 export const sameColor = (s1: DrawShape, s2: DrawShape) => s1.brush === s2.brush;
 
-function eventBrush(e: cg.MouchEvent): cg.BrushColor {
-  const modA = (e.shiftKey || e.ctrlKey) && isRightButton(e);
+export function eventBrush(e: cg.MouchEvent): cg.BrushColor {
+  const modA = e.ctrlKey || (e.shiftKey && isRightButton(e));
   const modB = e.altKey || e.metaKey || e.getModifierState?.('AltGraph');
   return brushes[(modA ? 1 : 0) + (modB ? 2 : 0)];
 }
